@@ -6,5 +6,6 @@ djangorestframework
 djangorestframework-simplejwt
 drf-spectacular
 drf-standardized-errors
+psycopg2-binary
 pillow
 gunicorn

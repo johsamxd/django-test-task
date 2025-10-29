@@ -19,8 +19,10 @@ from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
 
+from transactions.admin import admin_site
+
 urlpatterns = [
-    path('admin/', admin.site.urls),
+    path('admin/', admin_site.urls),
     path("dynamic-admin-form/", include("django_dynamic_admin_forms.urls")),
     path('', include("src.api_urls.users_urls")),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

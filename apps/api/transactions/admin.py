@@ -1,19 +1,27 @@
 from django.contrib import admin
+from django.shortcuts import redirect
+from django.urls import reverse
 from django_dynamic_admin_forms.admin import DynamicModelAdminMixin
+from rangefilter.filters import DateRangeFilterBuilder
 
 from transactions.models import TransactionStatus, TransactionType, TransactionCategory, Transaction
+from transactions.filters import CategoryListFilter, SubCategoryListFilter
 
 
-@admin.register(TransactionStatus)
+class CustomAdminSite(admin.AdminSite):
+    def index(self, request, extra_context=None):
+        return redirect(reverse('admin:transactions_transaction_changelist'))
+
+
 class TransactionStatusAdmin(admin.ModelAdmin):
     list_display = ('name',)
     search_fields = ('name',)
 
 
-@admin.register(TransactionType)
 class TransactionTypeAdmin(admin.ModelAdmin):
     list_display = ('name',)
     search_fields = ('name',)
+
 
 class TransactionSubcategoryInline(admin.TabularInline):
     model = TransactionCategory
@@ -23,7 +31,6 @@ class TransactionSubcategoryInline(admin.TabularInline):
     verbose_name_plural = "Подкатегории"
 
 
-@admin.register(TransactionCategory)
 class TransactionCategoryAdmin(DynamicModelAdminMixin, admin.ModelAdmin):
     list_display = ('name', 'transaction_type', 'parent')
     list_filter = ('transaction_type',)
@@ -62,6 +69,7 @@ class TransactionCategoryAdmin(DynamicModelAdminMixin, admin.ModelAdmin):
 
         return queryset, value, hidden
 
+
     def get_dynamic_parent_field(self, data):
         transaction_type = data.get("transaction_type")
 
@@ -76,10 +84,9 @@ class TransactionCategoryAdmin(DynamicModelAdminMixin, admin.ModelAdmin):
         return queryset, value, hidden
 
 
-@admin.register(Transaction)
 class TransactionAdmin(DynamicModelAdminMixin, admin.ModelAdmin):
     list_display = ('created_at', 'status', 'transaction_type', 'category', 'subcategory', 'amount', 'comment')
-    list_filter = ('created_at', 'status', 'transaction_type', 'category', 'subcategory')
+    list_filter = (('created_at', DateRangeFilterBuilder()), 'status', 'transaction_type', ('category', CategoryListFilter), ('subcategory', SubCategoryListFilter))
     ordering = ['-created_at']
     dynamic_fields = ('transaction_type', 'category', 'subcategory',)
     fieldsets = (
@@ -161,3 +168,10 @@ class TransactionAdmin(DynamicModelAdminMixin, admin.ModelAdmin):
         hidden = not queryset.exists()
 
         return queryset, value, hidden
+
+
+admin_site = CustomAdminSite(name='custom_admin')
+admin_site.register(TransactionStatus, TransactionStatusAdmin)
+admin_site.register(TransactionType, TransactionTypeAdmin)
+admin_site.register(TransactionCategory, TransactionCategoryAdmin)
+admin_site.register(Transaction, TransactionAdmin)

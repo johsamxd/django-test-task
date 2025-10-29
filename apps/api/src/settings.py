@@ -64,6 +64,7 @@ INSTALLED_APPS = [
     'django_filters',
     'drf_spectacular',
     'drf_standardized_errors',
+    'rangefilter',
     
 
     # Apps

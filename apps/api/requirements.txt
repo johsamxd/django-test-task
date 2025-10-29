@@ -3,6 +3,7 @@ django-cors-headers
 django-environ
 django-filter
 django-dynamic-admin-forms
+django-admin-rangefilter
 djangorestframework
 djangorestframework-simplejwt
 drf-spectacular

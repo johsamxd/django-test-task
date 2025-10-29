@@ -19,6 +19,6 @@ class Command(BaseCommand):
         if created:
             user.set_password('123')
             user.save()
-            self.stdout.write(f'Создан суперюзер: {user.username} (email: {user.email})')
+            self.stdout.write(f'Создан суперюзер: {user.full_name} (email: {user.email})')
         else:
-            self.stdout.write(f'Суперюзер уже существует: {user.username}')
+            self.stdout.write(f'Суперюзер уже существует: {user.full_name}')

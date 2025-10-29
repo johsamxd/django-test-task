@@ -63,9 +63,13 @@ class TransactionCategory(models.Model):
         unique_together = ('name', 'parent') 
 
 
+def current_date():
+    return timezone.now().date()
+
+
 class Transaction(models.Model):
     created_at = models.DateField(
-        default=timezone.now().date(),
+        default=current_date,
         editable=True,
         verbose_name="Дата создания"
     )

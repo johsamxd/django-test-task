@@ -1,5 +1,56 @@
+from django_filters import rest_framework as filters
 from django.contrib.admin.filters import RelatedFieldListFilter
-from transactions.models import TransactionCategory
+
+from transactions.models import (
+    Transaction,
+    TransactionStatus,
+    TransactionType,
+    TransactionCategory,
+)
+
+
+class TransactionFilter(filters.FilterSet):
+    starts_at = filters.DateTimeFilter(field_name='created_at', lookup_expr='gte', label='Starts At')
+    ends_at = filters.DateTimeFilter(field_name='created_at', lookup_expr='lte', label='Ends At')
+    ordering = filters.OrderingFilter(
+        fields=("created_at")
+    )
+
+    class Meta:
+        model = Transaction
+        fields = {
+            "status": ["exact"],
+            "transaction_type": ["exact"],
+            "category": ["exact"],
+            "subcategory": ["exact"],
+        }
+
+
+class TransactionStatusFilter(filters.FilterSet):
+
+    class Meta:
+        model = TransactionStatus
+        fields = {
+            "name": ["icontains"],
+        }
+
+
+class TransactionTypeFilter(filters.FilterSet):
+
+    class Meta:
+        model = TransactionType
+        fields = {
+            "name": ["icontains"],
+        }
+
+
+class TransactionCategoryFilter(filters.FilterSet):
+
+    class Meta:
+        model = TransactionCategory
+        fields = {
+            "name": ["icontains"],
+        }
 
 
 class CategoryListFilter(RelatedFieldListFilter):

@@ -25,4 +25,5 @@ urlpatterns = [
     path('admin/', admin_site.urls),
     path("dynamic-admin-form/", include("django_dynamic_admin_forms.urls")),
     path('', include("src.api_urls.users_urls")),
+    path('', include("src.api_urls.transactions_urls")),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

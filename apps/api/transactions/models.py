@@ -31,9 +31,11 @@ class TransactionType(models.Model):
         verbose_name = "Тип"
         verbose_name_plural = "Типы"
 
+
 class TransactionCategory(models.Model):
     name = models.CharField(
         max_length=100,
+        unique=True,
         verbose_name="Название"
     )
     transaction_type = models.ForeignKey(
@@ -86,10 +88,8 @@ class Transaction(models.Model):
     subcategory = models.ForeignKey(
         TransactionCategory,
         on_delete=models.CASCADE,
-        null=True,
-        blank=True,
         verbose_name="Подкатегория",
-        related_name='sub_transactions'
+        related_name='subtransactions'
     )
     amount = models.DecimalField(
         max_digits=10,

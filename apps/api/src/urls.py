@@ -21,5 +21,6 @@ from django.conf.urls.static import static
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path("dynamic-admin-form/", include("django_dynamic_admin_forms.urls")),
     path('', include("src.api_urls.users_urls")),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

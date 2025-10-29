@@ -5,3 +5,5 @@
 docker-compose.yaml
 
 __pycache__
+
+/apps/api/static

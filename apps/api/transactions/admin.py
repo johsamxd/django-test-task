@@ -171,7 +171,7 @@ class TransactionAdmin(DynamicModelAdminMixin, admin.ModelAdmin):
 
 
 admin_site = CustomAdminSite(name='custom_admin')
+admin_site.register(Transaction, TransactionAdmin)
 admin_site.register(TransactionStatus, TransactionStatusAdmin)
 admin_site.register(TransactionType, TransactionTypeAdmin)
 admin_site.register(TransactionCategory, TransactionCategoryAdmin)
-admin_site.register(Transaction, TransactionAdmin)
